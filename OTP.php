@@ -25,8 +25,8 @@ function sendOTP($toEmail, $subject, $body) {
         $mail->isSMTP();
         $mail->Host       = 'smtp.gmail.com';
         $mail->SMTPAuth   = true;
-        $mail->Username   = 'maanojpalani@gmail.com'; // full Gmail address
-        $mail->Password   = 'ohwrfelrljmvjlni';       // Gmail app password
+        $mail->Username   = 'busecho15@gmail.com'; // full Gmail address
+        $mail->Password   = 'ohwrfelrljmvjlni';       // Gmail app password to be taken from manage google account -> app password -> new app password enable 2 step verification before getting app password
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS; 
         $mail->Port       = 587;
 
