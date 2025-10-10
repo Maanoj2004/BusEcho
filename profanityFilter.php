@@ -1,7 +1,6 @@
 <?php
 function checkProfanityWithAI($text) {
     $apiKey = getenv("HF_API_KEY");
-; // ⚠️ Replace with your token
     $model = "unitary/toxic-bert"; // Toxicity model
 
     $url = "https://api-inference.huggingface.co/models/" . $model;
@@ -31,29 +30,23 @@ function checkProfanityWithAI($text) {
 
     $json = json_decode($response, true);
 
-    // If response is invalid
     if (!is_array($json)) {
         return null;
     }
 
-    // Extract toxicity score (higher = more toxic)
-    // This model returns multiple labels, we just check "toxic"
-    foreach ($json[0] as $labelData) {
-        if ($labelData["label"] === "toxic" && $labelData["score"] > 0.7) {
-            return true; // 🚨 Block toxic review
-        }
+   if (!is_array($json) || !isset($json[0]) || !is_array($json[0])) {
+        error_log("Unexpected API response: " . $response);
+        return null;
     }
 
-    return false; // ✅ Safe review
-}
-
-function containsBadWords($text) {
-    $badWords = ["fuck", "shit", "bitch", "asshole", "chutiya", "mc", "bc"]; // expand this list
-    foreach ($badWords as $word) {
-        if (stripos($text, $word) !== false) {
-            return true;
+    foreach ($json[0] as $labelData) {
+        if (isset($labelData["label"], $labelData["score"]) &&
+            $labelData["label"] === "toxic" &&
+            $labelData["score"] > 0.7) {
+            return true; // 🚨 Block toxic review
         }
     }
     return false;
 }
 
+?>
